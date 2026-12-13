@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="冠勳，具備八年以上全端開發經驗，專門幫各行各業店家做簡單、穩定、好維護的一頁式官網。免製作費，前 12 個月 NT$2,000／月，第 13–24 個月 NT$1,000／月，之後維護費 NT$500／月。" />
+    <link rel="icon" href="data:," />
+    <title>冠勳｜店家一頁式官網</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f3f4f6;
+        --surface: #ffffff;
+        --surface-2: #e9ebee;
+        --ink: #151a1f;
+        --muted: #5b646e;
+        --line: #d9dde2;
+        --accent: #a86e12;
+        --accent-strong: #8a5a0a;
+        --accent-soft: #f7ecd4;
+        --dark: #101418;
+        --dark-2: #1a2027;
+        --dark-ink: #f2f4f6;
+        --dark-muted: #a9b2bc;
+        --gold: #e3aa3e;
+        --good: #1e7a4c;
+        --radius: 18px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d1013;
+          --surface: #161b20;
+          --surface-2: #1e252c;
+          --ink: #eef1f4;
+          --muted: #a3adb7;
+          --line: #2a323a;
+          --accent: #e3aa3e;
+          --accent-strong: #f0bc58;
+          --accent-soft: #2b2415;
+          --good: #4cc38a;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after { transition: none !important; animation: none !important; }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        line-height: 1.75;
+        -webkit-font-smoothing: antialiased;
+        padding-bottom: calc(76px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      h1, h2, h3 { line-height: 1.35; margin: 0; }
+      p { margin: 0; }
+      .wrap { width: min(1080px, 100% - 40px); margin-inline: auto; }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        background:
+          radial-gradient(720px 420px at 88% -10%, rgba(227, 170, 62, .22), transparent 60%),
+          linear-gradient(160deg, var(--dark-2), var(--dark) 62%);
+        color: var(--dark-ink);
+        padding: 56px 0 64px;
+      }
+      .hero-grid { display: grid; gap: 44px; align-items: center; }
+      @media (min-width: 880px) {
+        .hero { padding: 84px 0 92px; }
+        .hero-grid { grid-template-columns: 1.25fr .75fr; }
+      }
+      .who {
+        display: inline-flex; align-items: center; gap: 10px;
+        font-weight: 700; letter-spacing: .04em; color: var(--gold);
+        border: 1px solid rgba(227, 170, 62, .45); border-radius: 999px;
+        padding: 6px 16px; font-size: .95rem;
+      }
+      .who .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
+      .hero h1 {
+        font-family: "Noto Serif TC", serif; font-weight: 900;
+        font-size: clamp(1.9rem, 5.6vw, 3.1rem); margin: 22px 0 18px; letter-spacing: .01em;
+      }
+      .hero h1 .hl { color: var(--gold); }
+      .hero .sub { color: var(--dark-muted); font-size: 1.05rem; max-width: 34em; }
+      .hero .sub strong { color: var(--dark-ink); }
+      .price-chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 30px; }
+      .chip {
+        background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.16);
+        border-radius: 12px; padding: 8px 14px; font-size: .95rem; color: var(--dark-muted);
+      }
+      .chip b { color: var(--dark-ink); font-size: 1.05rem; }
+      .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+      .btn {
+        appearance: none; border: 0; cursor: pointer; text-decoration: none;
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        min-height: 52px; padding: 12px 28px; border-radius: 999px;
+        font: inherit; font-weight: 900; font-size: 1.05rem;
+        background: var(--gold); color: #1c1503;
+        transition: transform .15s ease, background .15s ease;
+      }
+      .btn:hover { background: #efba55; }
+      .btn:active { transform: scale(.98); }
+      .btn.ghost {
+        background: transparent; color: var(--dark-ink);
+        border: 1px solid rgba(255,255,255,.35); font-weight: 700;
+      }
+      .hero-note { margin-top: 16px; font-size: .92rem; color: var(--dark-muted); }
+
+      /* Phone mockup of a shop one-pager */
+      .phone {
+        width: min(300px, 82vw); margin-inline: auto;
+        background: #0a0d10; border: 1px solid #333c45; border-radius: 38px;
+        padding: 12px; box-shadow: 0 30px 60px rgba(0,0,0,.45);
+        transform: rotate(2deg);
+      }
+      .phone-screen { background: #141a20; border-radius: 28px; overflow: hidden; color: #e8edf1; }
+      .phone-notch { width: 96px; height: 5px; border-radius: 3px; background: #333c45; margin: 10px auto 4px; }
+      .mock-hero { padding: 18px 20px 16px; background: linear-gradient(150deg, #232c35, #141a20); }
+      .mock-hero .shop { font-family: "Noto Serif TC", serif; font-weight: 900; font-size: 1.25rem; }
+      .mock-hero .tag { color: var(--gold); font-size: .82rem; font-weight: 700; letter-spacing: .12em; }
+      .mock-hero .desc { color: #a9b2bc; font-size: .85rem; margin-top: 6px; line-height: 1.6; }
+      .mock-sec { padding: 14px 20px; border-top: 1px solid #232c35; }
+      .mock-sec h4 { margin: 0 0 8px; font-size: .8rem; letter-spacing: .14em; color: #8d97a1; }
+      .mock-row { display: flex; justify-content: space-between; font-size: .9rem; padding: 4px 0; }
+      .mock-row b { color: var(--gold); }
+      .mock-ba { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .mock-ba div {
+        height: 54px; border-radius: 10px; display: grid; place-items: center;
+        font-size: .78rem; font-weight: 700; letter-spacing: .1em;
+      }
+      .mock-ba .before { background: #2a3138; color: #9aa4ae; }
+      .mock-ba .after { background: linear-gradient(140deg, #8a5a0a, #e3aa3e); color: #1c1503; }
+      .mock-line {
+        margin: 14px 20px 20px; background: #06c755; color: #fff; text-align: center;
+        font-weight: 900; border-radius: 12px; padding: 11px; font-size: .95rem;
+      }
+      .phone-caption { text-align: center; color: var(--dark-muted); font-size: .88rem; margin-top: 18px; }
+
+      /* ---------- Sections ---------- */
+      section { padding: 60px 0 8px; }
+      .sec-head { max-width: 42em; margin-bottom: 28px; }
+      .sec-head .kicker { color: var(--accent); font-weight: 900; letter-spacing: .14em; font-size: .85rem; }
+      .sec-head h2 { font-family: "Noto Serif TC", serif; font-weight: 900; font-size: clamp(1.55rem, 4vw, 2.1rem); margin-top: 6px; }
+      .sec-head p { color: var(--muted); margin-top: 10px; }
+
+      .card {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 28px;
+      }
+      .about-grid { display: grid; gap: 20px; }
+      @media (min-width: 880px) { .about-grid { grid-template-columns: 1.2fr .8fr; } }
+      .about-card p + p { margin-top: 14px; }
+      .about-card .lead { font-size: 1.12rem; font-weight: 700; }
+      .facts { display: grid; gap: 14px; align-content: start; }
+      .fact { display: flex; gap: 16px; align-items: flex-start; }
+      .fact .num {
+        font-family: "Noto Serif TC", serif; font-weight: 900; font-size: 1.7rem;
+        color: var(--accent); line-height: 1.2; min-width: 2.6em;
+      }
+      .fact p { color: var(--muted); font-size: .96rem; }
+      .fact p b { color: var(--ink); }
+
+      /* Honest disclaimer */
+      .honest {
+        background: var(--dark); color: var(--dark-ink);
+        border-radius: 24px; padding: 34px 28px; margin-top: 8px;
+      }
+      @media (min-width: 880px) { .honest { padding: 44px; } }
+      .honest h2 { font-family: "Noto Serif TC", serif; font-weight: 900; font-size: clamp(1.5rem, 4vw, 2rem); }
+      .honest h2 .hl { color: var(--gold); }
+      .honest > p { color: var(--dark-muted); margin-top: 14px; max-width: 46em; }
+      .honest > p strong { color: var(--dark-ink); }
+      .fit-grid { display: grid; gap: 16px; margin-top: 28px; }
+      @media (min-width: 760px) { .fit-grid { grid-template-columns: 1fr 1fr; } }
+      .fit { border-radius: 16px; padding: 22px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.04); }
+      .fit h3 { font-size: 1.05rem; margin-bottom: 12px; }
+      .fit.yes h3 { color: var(--gold); }
+      .fit ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 9px; color: var(--dark-muted); font-size: .96rem; }
+      .fit li { padding-left: 26px; position: relative; }
+      .fit li::before { position: absolute; left: 0; font-weight: 900; }
+      .fit.yes li::before { content: "✓"; color: var(--gold); }
+      .fit.no li::before { content: "✕"; color: #e07a6a; }
+
+      /* Services */
+      .svc-grid { display: grid; gap: 14px; grid-template-columns: 1fr; }
+      @media (min-width: 640px) { .svc-grid { grid-template-columns: 1fr 1fr; } }
+      @media (min-width: 980px) { .svc-grid { grid-template-columns: repeat(4, 1fr); } }
+      .svc { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+      .svc svg { width: 30px; height: 30px; stroke: var(--accent); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+      .svc h3 { font-size: 1.02rem; margin: 12px 0 6px; }
+      .svc p { color: var(--muted); font-size: .92rem; }
+
+      /* Process */
+      .steps { display: grid; gap: 14px; }
+      @media (min-width: 880px) { .steps { grid-template-columns: repeat(4, 1fr); } }
+      .step { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; position: relative; }
+      .step .no {
+        font-family: "Noto Serif TC", serif; font-weight: 900; font-size: 2rem; color: var(--accent-soft);
+        -webkit-text-stroke: 1.5px var(--accent); line-height: 1;
+      }
+      .step h3 { margin: 12px 0 6px; font-size: 1.05rem; }
+      .step p { color: var(--muted); font-size: .94rem; }
+
+      /* Pricing */
+      .price-grid { display: grid; gap: 20px; }
+      @media (min-width: 880px) { .price-grid { grid-template-columns: 1.1fr .9fr; } }
+      .price-main { background: var(--dark); color: var(--dark-ink); border-radius: 24px; padding: 32px 28px; }
+      .price-main .free { color: var(--gold); font-weight: 900; letter-spacing: .1em; font-size: .9rem; }
+      .price-rows { margin-top: 18px; display: grid; }
+      .price-row {
+        display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+        padding: 14px 0; border-top: 1px solid rgba(255,255,255,.12);
+      }
+      .price-row .label { color: var(--dark-muted); }
+      .price-row .val { font-weight: 900; font-size: 1.3rem; white-space: nowrap; }
+      .price-row .val small { font-size: .85rem; color: var(--dark-muted); font-weight: 500; }
+      .price-row .val.gold { color: var(--gold); }
+      .price-notes { margin: 18px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; color: var(--dark-muted); font-size: .94rem; }
+      .price-notes li { padding-left: 22px; position: relative; }
+      .price-notes li::before { content: "—"; position: absolute; left: 0; color: var(--gold); }
+
+      .calc { display: grid; align-content: start; gap: 6px; }
+      .calc h3 { font-size: 1.1rem; }
+      .calc p { color: var(--muted); font-size: .94rem; }
+      .calc .months { font-family: "Noto Serif TC", serif; font-weight: 900; font-size: 2.4rem; color: var(--accent); line-height: 1.2; margin-top: 10px; }
+      .calc .months small { font-size: 1rem; color: var(--muted); font-family: "Noto Sans TC", sans-serif; font-weight: 700; }
+      .calc input[type="range"] { width: 100%; min-height: 44px; accent-color: var(--accent); cursor: pointer; }
+      .calc .range-labels { display: flex; justify-content: space-between; color: var(--muted); font-size: .85rem; margin-top: -6px; }
+      .calc .total {
+        margin-top: 16px; background: var(--accent-soft); border-radius: 14px; padding: 18px;
+        display: grid; gap: 4px;
+      }
+      .calc .total .big { font-weight: 900; font-size: 1.5rem; }
+      .calc .total span { color: var(--muted); font-size: .92rem; }
+      .why { margin-top: 20px; }
+      .why p { color: var(--muted); }
+      .why p b { color: var(--ink); }
+
+      /* Rights */
+      .rights { display: grid; gap: 14px; }
+      @media (min-width: 760px) { .rights { grid-template-columns: 1fr 1fr; } }
+      .right { display: flex; gap: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+      .right .mark {
+        flex: none; width: 36px; height: 36px; border-radius: 50%;
+        background: var(--accent-soft); color: var(--accent);
+        display: grid; place-items: center; font-weight: 900;
+      }
+      .right h3 { font-size: 1rem; margin-bottom: 4px; }
+      .right p { color: var(--muted); font-size: .94rem; }
+
+      /* FAQ */
+      .faq { display: grid; gap: 12px; }
+      details {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+        padding: 0 22px;
+      }
+      summary {
+        cursor: pointer; font-weight: 700; list-style: none;
+        min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+        padding: 10px 0;
+      }
+      summary::-webkit-details-marker { display: none; }
+      summary::after { content: "+"; font-size: 1.4rem; font-weight: 400; color: var(--accent); flex: none; }
+      details[open] summary::after { content: "−"; }
+      details .a { color: var(--muted); padding: 0 0 20px; font-size: .97rem; }
+      details .a b { color: var(--ink); }
+
+      /* Final CTA */
+      .final {
+        margin: 64px 0 56px; text-align: center;
+        background: radial-gradient(560px 300px at 50% -20%, rgba(227,170,62,.25), transparent 65%), var(--dark);
+        color: var(--dark-ink); border-radius: 28px; padding: 52px 26px;
+      }
+      .final h2 { font-family: "Noto Serif TC", serif; font-weight: 900; font-size: clamp(1.6rem, 4.6vw, 2.3rem); }
+      .final p { color: var(--dark-muted); max-width: 36em; margin: 16px auto 28px; }
+      footer { color: var(--muted); font-size: .88rem; text-align: center; padding-bottom: 36px; }
+
+      /* Sticky mobile bar */
+      .sticky-bar {
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+        background: color-mix(in srgb, var(--surface) 92%, transparent);
+        backdrop-filter: blur(10px); border-top: 1px solid var(--line);
+        padding: 10px 16px calc(10px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        display: flex; align-items: center; gap: 14px;
+      }
+      .sticky-bar .info { flex: 1; min-width: 0; line-height: 1.4; }
+      .sticky-bar .info b { display: block; font-size: .98rem; }
+      .sticky-bar .info span { color: var(--muted); font-size: .82rem; }
+      .sticky-bar .btn { min-height: 48px; padding: 10px 22px; font-size: 1rem; flex: none; }
+      @media (min-width: 880px) {
+        .sticky-bar { display: none; }
+        body { padding-bottom: 0; }
+      }
+
+      .btn.line { background: #06c755; color: #fff; }
+      .btn.line:hover { background: #05b34c; }
+      .btn svg { width: 20px; height: 20px; flex: none; }
+      .hero-note b { color: var(--dark-ink); }
+
+      /* Contact cards in final CTA */
+      .contact-grid { display: grid; gap: 14px; max-width: 720px; margin: 0 auto; text-align: left; }
+      @media (min-width: 700px) { .contact-grid { grid-template-columns: 1fr 1fr; } }
+      .contact-card {
+        background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.16);
+        border-radius: 18px; padding: 22px;
+      }
+      .final .contact-card .label {
+        display: flex; align-items: center; gap: 8px; margin: 0; max-width: none;
+        color: var(--dark-muted); font-size: .9rem; font-weight: 700; letter-spacing: .06em;
+      }
+      .contact-card .label svg { width: 20px; height: 20px; flex: none; }
+      .contact-card .label .line-ic { color: #06c755; }
+      .contact-card .label .mail-ic { color: var(--gold); }
+      .final .contact-card .value {
+        margin: 8px 0 16px; max-width: none; color: var(--dark-ink);
+        font-size: 1.12rem; font-weight: 900; word-break: break-all;
+      }
+      .contact-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+      .contact-actions .btn { min-height: 46px; padding: 9px 20px; font-size: .98rem; }
+      .btn.copy { background: transparent; color: var(--dark-ink); border: 1px solid rgba(255,255,255,.35); font-weight: 700; }
+      .btn.copy:hover { background: rgba(255,255,255,.08); }
+      .final .copy-status { min-height: 1.4em; margin: 14px auto 0; color: var(--gold); font-size: .92rem; font-weight: 700; }
+      footer a { color: var(--accent); text-decoration: none; font-weight: 700; }
+      footer a:hover { text-decoration: underline; }
+    </style>
+  </head>
+  <body>
+
+    <header class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="who"><span class="dot"></span>我是冠勳 · 網站開發者</span>
+          <h1>幫你的店，把服務、價格和 <span class="hl">LINE 詢價</span>整理成一個好懂的官網。</h1>
+          <p class="sub">具備<strong>八年以上全端開發經驗</strong>，過去參與品牌官網、企業系統與大型產品開發。現在專門幫各行各業店家做簡單、穩定、好維護的一頁式官網——客人看得懂，你不用一直回私訊報價。</p>
+          <div class="price-chips">
+            <span class="chip">製作費 <b>NT$0</b></span>
+            <span class="chip">前 12 個月 <b>NT$2,000／月</b></span>
+            <span class="chip">第 13–24 個月 <b>NT$1,000／月</b></span>
+            <span class="chip">第 25 個月起維護費 <b>NT$500／月</b></span>
+            <span class="chip">滿 3 個月 <b>可取消</b></span>
+          </div>
+          <div class="cta-row">
+            <a class="btn line" href="https://line.me/ti/p/~penbill2003" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 4 3.5 7.3 8.2 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.6 1.1-.5 5.9-3.5 8-6 1.4-1.6 2.1-3.2 2.1-4.9C22 6.6 17.5 3 12 3z"/></svg>加 LINE 聯絡我</a>
+            <a class="btn ghost" href="mailto:penbillpopo@gmail.com">寄 Gmail 給我</a>
+            <a class="btn ghost" href="#pricing">先看費用與規則</a>
+          </div>
+          <p class="hero-note">LINE ID：<b>penbill2003</b>　·　Gmail：<b>penbillpopo@gmail.com</b><br />不用先付製作費。網站上線後才開始每月維護，取消後網站下架、不再收費。</p>
+        </div>
+
+        <div>
+          <div class="phone" aria-hidden="true">
+            <div class="phone-screen">
+              <div class="phone-notch"></div>
+              <div class="mock-hero">
+                <div class="tag">YOUR SHOP</div>
+                <div class="shop">你的店家名稱</div>
+                <p class="desc">主打服務・熱門商品・顧客評價<br />服務與價格，一頁看完。</p>
+              </div>
+              <div class="mock-sec">
+                <h4>服務與價格</h4>
+                <div class="mock-row"><span>基本服務</span><b>NT$800 起</b></div>
+                <div class="mock-row"><span>熱門方案</span><b>NT$3,500 起</b></div>
+                <div class="mock-row"><span>完整方案</span><b>NT$12,000 起</b></div>
+              </div>
+              <div class="mock-sec">
+                <h4>作品與店內照片</h4>
+                <div class="mock-ba"><div class="before">作品照片</div><div class="after">店內環境</div></div>
+              </div>
+              <div class="mock-line">加 LINE 詢價</div>
+            </div>
+          </div>
+          <p class="phone-caption">一頁式官網示意：服務、價格、照片、LINE 詢價，全部在同一頁。</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+
+      <section id="about">
+        <div class="sec-head">
+          <p class="kicker">關於我</p>
+          <h2>做過品牌官網，也顧過大型系統</h2>
+        </div>
+        <div class="about-grid">
+          <div class="card about-card">
+            <p class="lead">我是冠勳，具備八年以上全端開發經驗。</p>
+            <p>我曾在設計公司參與品牌與企業官網的前端實作，也曾負責大型產品的前後端開發、系統架構、框架升級與部署維運。這些經驗讓我同時重視三件事：畫面好不好看、手機上好不好用、網站能不能長期穩定維護。</p>
+            <p>現在我把服務聚焦在店家的一頁式官網——不分行業，餐飲、美容美髮、零售、課程、維修服務都適用。因為客人在找店家時通常只想快速知道：你做什麼、價格多少、評價如何、怎麼聯絡。網站不需要複雜，重點是讓客人看得懂，並順利加 LINE 詢價。</p>
+          </div>
+          <div class="facts">
+            <div class="card fact">
+              <span class="num">8 年+</span>
+              <p><b>全端開發經驗</b><br />前端、後端、系統架構到部署維運，都實際負責過。</p>
+            </div>
+            <div class="card fact">
+              <span class="num">品牌</span>
+              <p><b>品牌與企業官網實作</b><br />在設計公司把視覺稿做成高品質、手機好用的網頁。</p>
+            </div>
+            <div class="card fact">
+              <span class="num">專注</span>
+              <p><b>專做店家一頁式官網</b><br />不亂接案，流程、版型與維護方式都為店家設計，各行各業都適用。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="honest">
+        <div class="honest">
+          <h2>先說清楚：我是<span class="hl">網站開發者</span>，不是設計師。</h2>
+          <p>現在的 AI 技術已經能協助做出精美的網頁視覺，我會以工程師的角度，<strong>運用 AI 輔助工具與固定模板</strong>，做出穩定、快速、適合手機瀏覽的網站。但這不是每家店從零開始的客製化設計——你可以選既有風格，我再套入你的店名、照片、服務與價格。</p>
+          <div class="fit-grid">
+            <div class="fit yes">
+              <h3>適合找我的店家</h3>
+              <ul>
+                <li>接受固定版型，想快速上線、好維護</li>
+                <li>願意公開服務與價格，減少私訊來回</li>
+                <li>有作品、商品或店內照片，想讓客人先看再詢價</li>
+                <li>希望網站有人長期維護，不想自己處理技術問題</li>
+              </ul>
+            </div>
+            <div class="fit no">
+              <h3>不適合的情況</h3>
+              <ul>
+                <li>需要完全客製的品牌設計、Logo 或視覺識別</li>
+                <li>想反覆討論版面、無限次改設計</li>
+                <li>需要購物車、會員系統等複雜功能</li>
+                <li>期待保證帶來多少客人或營收</li>
+              </ul>
+            </div>
+          </div>
+          <p style="margin-top:22px">如果你需要完全客製的品牌設計，建議另外找設計師；如果你接受固定版型、快速上線、好維護的方式，再來找我會最適合。</p>
+        </div>
+      </section>
+
+      <section id="services">
+        <div class="sec-head">
+          <p class="kicker">服務內容</p>
+          <h2>一頁裡面，放客人真正想看的東西</h2>
+          <p>客人通常在手機上快速滑過。重點不是功能多，而是服務、價格、作品與聯絡方式一眼看懂。</p>
+        </div>
+        <div class="svc-grid">
+          <div class="svc">
+            <svg viewBox="0 0 24 24"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/></svg>
+            <h3>店家介紹與主打服務</h3>
+            <p>讓客人第一眼就知道你的店專門做什麼、賣什麼。</p>
+          </div>
+          <div class="svc">
+            <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2"/></svg>
+            <h3>服務、商品與價格表</h3>
+            <p>價格公開，減少「請問多少錢」的私訊來回。</p>
+          </div>
+          <div class="svc">
+            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14"/><circle cx="8" cy="10" r="1.6"/><path d="M5 17l3-3 2 2M14 17l3-3 2 2"/></svg>
+            <h3>作品、商品與店內照片</h3>
+            <p>用實際照片建立信任，比形容詞更有說服力。</p>
+          </div>
+          <div class="svc">
+            <svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z"/></svg>
+            <h3>顧客評價</h3>
+            <p>整理真實評價，讓新客人安心詢價。</p>
+          </div>
+          <div class="svc">
+            <svg viewBox="0 0 24 24"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+            <h3>營業時間、地址與地圖</h3>
+            <p>客人一鍵導航，不用再問你店在哪裡。</p>
+          </div>
+          <div class="svc">
+            <svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/><path d="M8.5 11h7M8.5 14h4"/></svg>
+            <h3>LINE、電話、Instagram 連結</h3>
+            <p>所有聯絡方式集中，客人選習慣的管道找你。</p>
+          </div>
+          <div class="svc">
+            <svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>
+            <h3>手機版排版與基本 SEO</h3>
+            <p>以手機閱讀為優先，並做好基本搜尋設定。</p>
+          </div>
+          <div class="svc">
+            <svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4"/></svg>
+            <h3>快速估價與詢價整理</h3>
+            <p>幫客人把需求整理好，再傳 LINE 給你。</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="process">
+        <div class="sec-head">
+          <p class="kicker">合作流程</p>
+          <h2>四個步驟，不用你懂技術</h2>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="no">01</div>
+            <h3>你提供資料</h3>
+            <p>店名、服務、價格、照片與聯絡方式，照表單填就好。</p>
+          </div>
+          <div class="step">
+            <div class="no">02</div>
+            <h3>我製作預覽</h3>
+            <p>選好既有風格後，我把你的資料套入模板做成預覽。</p>
+          </div>
+          <div class="step">
+            <div class="no">03</div>
+            <h3>確認後上線</h3>
+            <p>你確認內容無誤，我協助設定網域並正式上線。</p>
+          </div>
+          <div class="step">
+            <div class="no">04</div>
+            <h3>每月維護</h3>
+            <p>每月包含 1 次彙整小修改，例如更新價格、照片、營業時間或聯絡資訊。</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="pricing">
+        <div class="sec-head">
+          <p class="kicker">費用</p>
+          <h2>價格先講清楚，沒有隱藏費用</h2>
+          <p>前兩年月費包含網站製作、主機、SSL 與每月小修改；滿兩年後降為維護費。網域是你的店名資產，年費另外由你負擔。</p>
+        </div>
+        <div class="price-grid">
+          <div class="price-main">
+            <p class="free">免製作費 · 月費制</p>
+            <div class="price-rows">
+              <div class="price-row"><span class="label">製作費</span><span class="val gold">NT$0</span></div>
+              <div class="price-row"><span class="label">前 12 個月</span><span class="val">NT$2,000 <small>／月</small></span></div>
+              <div class="price-row"><span class="label">第 13–24 個月</span><span class="val">NT$1,000 <small>／月</small></span></div>
+              <div class="price-row"><span class="label">第 25 個月起（維護費）</span><span class="val">NT$500 <small>／月</small></span></div>
+              <div class="price-row"><span class="label">最低合作期間</span><span class="val">3 <small>個月</small></span></div>
+              <div class="price-row"><span class="label">額外修改、諮詢或開發</span><span class="val">NT$500 <small>／小時</small></span></div>
+            </div>
+            <ul class="price-notes">
+              <li>滿 3 個月後可隨時取消，取消後網站下架、不再收費。</li>
+              <li>前 24 個月每月包含 1 次彙整小修改；第 25 個月起維護費包含主機空間、SSL、網域 DNS 管理與基本維護，修改以 NT$500／小時計，事前確認時數與費用。</li>
+              <li>網域以店家名義註冊、歸店家所有，年費由店家負擔，我協助挑名稱與設定。</li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="card calc">
+              <h3>合作費用試算</h3>
+              <p>拉動滑桿，看看不同合作期間的總費用。</p>
+              <div class="months"><span id="calcMonths">12</span> <small>個月</small></div>
+              <input type="range" id="calcRange" min="3" max="36" step="1" value="12" aria-label="合作月數" />
+              <div class="range-labels"><span>3 個月</span><span>36 個月</span></div>
+              <div class="total">
+                <span>總費用（不含網域年費）</span>
+                <span class="big" id="calcTotal">NT$24,000</span>
+                <span id="calcAvg">平均每月 NT$2,000</span>
+              </div>
+            </div>
+            <div class="card why">
+              <h3 style="margin-bottom:8px">為什麼用月費制？</h3>
+              <p>一般網站一次付清後，後續更新常常找不到人，價格和照片也容易過期。月費制讓你<b>不用先承擔一大筆製作費</b>，我也負責主機、基本維護與每月小修改——網站一直有人維護，你不用自己處理技術問題。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="rights">
+        <div class="sec-head">
+          <p class="kicker">權益說明</p>
+          <h2>你的資產歸你，規則事先講明</h2>
+        </div>
+        <div class="rights">
+          <div class="right">
+            <span class="mark">域</span>
+            <div>
+              <h3>網域歸店家所有</h3>
+              <p>網域以店家名義註冊，年費由店家負擔。我協助挑名稱與設定 DNS，不會拿你的帳號密碼。</p>
+            </div>
+          </div>
+          <div class="right">
+            <span class="mark">店</span>
+            <div>
+              <h3>店家資料歸店家所有</h3>
+              <p>店名、照片、服務內容、價格與聯絡資料都是你的，取消合作也不影響。</p>
+            </div>
+          </div>
+          <div class="right">
+            <span class="mark">站</span>
+            <div>
+              <h3>網站由我維護、合作期間使用</h3>
+              <p>網站版型、程式、文案結構與整體呈現由我負責維護，合作期間提供店家使用。</p>
+            </div>
+          </div>
+          <div class="right">
+            <span class="mark">止</span>
+            <div>
+              <h3>取消後網站下架</h3>
+              <p>滿 3 個月後可隨時取消，取消後網站下架、不再收費。之後你可以另行製作新網站，但不得直接複製或高度仿作原網站。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq">
+        <div class="sec-head">
+          <p class="kicker">常見問題</p>
+          <h2>合作前，你可能想問的</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>我可以要求客製化設計嗎？</summary>
+            <p class="a">不行，這點要先講清楚。我是網站開發者，不是設計師。我運用 AI 輔助工具與固定模板製作網站，你可以選既有風格，我再套入店名、照片、服務與價格。如果你需要完全客製的品牌設計，建議另外找設計師。</p>
+          </details>
+          <details>
+            <summary>我需要準備什麼資料？</summary>
+            <p class="a">店名、服務或商品與價格、作品或店內照片、營業時間、地址，以及 LINE、電話或 Instagram 等聯絡方式。資料越完整，預覽就越接近正式上線的樣子。</p>
+          </details>
+          <details>
+            <summary>網域是誰的？費用怎麼算？</summary>
+            <p class="a">網域以<b>店家名義註冊、歸店家所有</b>，年費由店家直接負擔。我會協助你挑名稱與設定 DNS，但不會用我的名字買，也不會拿你的帳號密碼。月費則包含主機、SSL 與基本維護。</p>
+          </details>
+          <details>
+            <summary>每月的小修改包含什麼？</summary>
+            <p class="a">前 24 個月每月包含 <b>1 次彙整小修改</b>，例如更新價格、照片、營業時間或聯絡資訊——建議把要改的內容一次整理好再給我。第 25 個月起改收維護費 NT$500／月，包含主機空間、SSL、網域 DNS 管理與基本維護，修改以 <b>NT$500／小時</b>計，事前會先確認時數與費用。</p>
+          </details>
+          <details>
+            <summary>取消合作後會怎樣？</summary>
+            <p class="a">最低合作期間 3 個月，滿 3 個月後可隨時取消。取消後網站下架、不再收費；網域與店家資料仍歸你所有。之後你可以另行製作新網站，但不得直接複製或高度仿作原網站。</p>
+          </details>
+          <details>
+            <summary>網站能保證帶來客人嗎？</summary>
+            <p class="a">不能保證，這點我不會亂承諾。我會做好基本 SEO 設定，讓客人搜尋時有機會找到你；網站的價值是讓客人快速看懂服務與價格、順利加 LINE 詢價。排名、流量與營收受很多因素影響，不在保證範圍內。</p>
+          </details>
+          <details>
+            <summary>價格、評價和照片的正確性誰負責？</summary>
+            <p class="a">由店家負責。價格、服務、營業時間、顧客評價與照片，請確認內容正確且你有權使用；我負責把資料正確地放上網站並維護。</p>
+          </details>
+        </div>
+      </section>
+
+      <div class="final">
+        <h2>想先看你的店做成網站，<br />會是什麼樣子嗎？</h2>
+        <p>直接用 LINE 或 Gmail 聯絡我。我會先給你看示範頁，再確認你的服務與價格是否適合這個方案——不適合，我也會直接告訴你。</p>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <p class="label"><span class="line-ic" style="display:inline-flex"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 4 3.5 7.3 8.2 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.6 1.1-.5 5.9-3.5 8-6 1.4-1.6 2.1-3.2 2.1-4.9C22 6.6 17.5 3 12 3z"/></svg></span>LINE ID</p>
+            <p class="value">penbill2003</p>
+            <div class="contact-actions">
+              <a class="btn line" href="https://line.me/ti/p/~penbill2003" target="_blank" rel="noopener">開啟 LINE</a>
+              <button class="btn copy" type="button" data-copy="penbill2003" data-copy-label="LINE ID">複製 ID</button>
+            </div>
+          </div>
+          <div class="contact-card">
+            <p class="label"><svg class="mail-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Gmail</p>
+            <p class="value">penbillpopo@gmail.com</p>
+            <div class="contact-actions">
+              <a class="btn" href="mailto:penbillpopo@gmail.com">寄 Email</a>
+              <button class="btn copy" type="button" data-copy="penbillpopo@gmail.com" data-copy-label="Gmail">複製 Email</button>
+            </div>
+          </div>
+        </div>
+        <p class="copy-status" id="copyStatus" aria-live="polite"></p>
+      </div>
+
+      <footer>冠勳 · 網站開發者｜專門幫店家做一頁式官網<br />LINE：<a href="https://line.me/ti/p/~penbill2003" target="_blank" rel="noopener">penbill2003</a>　·　Gmail：<a href="mailto:penbillpopo@gmail.com">penbillpopo@gmail.com</a></footer>
+    </main>
+
+    <div class="sticky-bar">
+      <div class="info">
+        <b>免製作費 · NT$2,000／月起</b>
+        <span>滿 3 個月可取消</span>
+      </div>
+      <a class="btn line" href="https://line.me/ti/p/~penbill2003" target="_blank" rel="noopener">加 LINE</a>
+    </div>
+
+    <script>
+      (function () {
+        // Fee calculator: months 1-12 NT$2,000/mo, 13-24 NT$1,000/mo, 25+ NT$500/mo maintenance.
+        var range = document.getElementById('calcRange');
+        var monthsEl = document.getElementById('calcMonths');
+        var totalEl = document.getElementById('calcTotal');
+        var avgEl = document.getElementById('calcAvg');
+        function fmt(n) { return 'NT$' + n.toLocaleString('zh-TW'); }
+        function update() {
+          var m = parseInt(range.value, 10);
+          var total = Math.min(m, 12) * 2000 + Math.min(Math.max(m - 12, 0), 12) * 1000 + Math.max(m - 24, 0) * 500;
+          monthsEl.textContent = m;
+          totalEl.textContent = fmt(total);
+          avgEl.textContent = '平均每月 ' + fmt(Math.round(total / m));
+        }
+        range.addEventListener('input', update);
+        update();
+
+        // Copy LINE ID / email to clipboard, with fallback for older browsers.
+        var status = document.getElementById('copyStatus');
+        function fallbackCopy(text) {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = false;
+          try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+          document.body.removeChild(ta);
+          return ok;
+        }
+        document.querySelectorAll('[data-copy]').forEach(function (btn) {
+          var original = btn.textContent;
+          btn.addEventListener('click', function () {
+            var text = btn.getAttribute('data-copy');
+            var label = btn.getAttribute('data-copy-label') || text;
+            function done(ok) {
+              btn.textContent = ok ? '已複製' : '複製失敗';
+              if (status) {
+                status.textContent = ok
+                  ? label + ' 已複製：' + text
+                  : '複製失敗，請手動複製：' + text;
+              }
+              setTimeout(function () { btn.textContent = original; }, 2000);
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(text).then(
+                function () { done(true); },
+                function () { done(fallbackCopy(text)); }
+              );
+            } else {
+              done(fallbackCopy(text));
+            }
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
